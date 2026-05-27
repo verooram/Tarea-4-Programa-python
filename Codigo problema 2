@@ -1,0 +1,59 @@
+menu = [
+    ["Bandeja Paisa",      "Plato Fuerte",  35000],
+    ["Ajiaco Bogotano",    "Plato Fuerte",  28000],
+    ["Empanadas (x3)",     "Entrada",        8000],
+    ["Patacones con Hogao","Entrada",       12000],
+    ["Jugo de Maracuyá",   "Bebida",         6000],
+    ["Limonada de Coco",   "Bebida",         9500],
+    ["Arroz con Leche",    "Postre",         7000],
+    ["Tres Leches",        "Postre",        11000],
+]
+
+CATEGORIA_OBJETIVO = "Plato Fuerte"   # Categoría que recibe descuento
+UMBRAL_PRECIO      = 20000            # Precio mínimo para aplicar descuento
+DESCUENTO          = 0.15             # 15%
+
+
+def calcular_precio_final(categoria, precio_base):
+    """
+    Aplica un 15 % de descuento si el producto pertenece a
+    CATEGORIA_OBJETIVO y su precio base supera UMBRAL_PRECIO.
+    En caso contrario, devuelve el precio sin cambios.
+    """
+    if categoria == CATEGORIA_OBJETIVO and precio_base > UMBRAL_PRECIO:
+        precio_final = precio_base * (1 - DESCUENTO)
+        aplica       = True
+    else:
+        precio_final = precio_base
+        aplica       = False
+
+    return precio_final, aplica
+
+
+def generar_informe(menu):
+    ancho = 60
+    print("=" * ancho)
+    print(" MENÚ RESTAURANTE - PROMOCIÓN 15% PLATOS FUERTES > $20.000")
+    print("=" * ancho)
+    print(f"{'Producto':<22} {'Categoría':<14} {'Precio Base':>11} {'Precio Final':>12} {'Desc.':>6}")
+    print("-" * ancho)
+
+    for fila in menu:
+        nombre, categoria, precio_base = fila
+        precio_final, aplica = calcular_precio_final(categoria, precio_base)
+
+        descuento_tag = "✔️ 15%" if aplica else "  —  "
+        print(
+            f"{nombre:<22} {categoria:<14} "
+            f"${precio_base:>9,.0f} ${precio_final:>10,.0f}  {descuento_tag}"
+        )
+
+    print("=" * ancho)
+    print(f"Categoría con promoción : {CATEGORIA_OBJETIVO}")
+    print(f"Umbral de precio        : ${UMBRAL_PRECIO:,.0f}")
+    print(f"Descuento aplicado      : {int(DESCUENTO * 100)}%")
+    print("=" * ancho)
+
+
+if __name__ == "__main__":
+    generar_informe(menu)
